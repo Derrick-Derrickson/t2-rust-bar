@@ -1,0 +1,6 @@
+# Rust Bar: let @USER@ drive the Touch Bar display and read its touch input.
+# tiny-dfr's rules put these devices on their own seat (seat-touchbar) so the desktop leaves
+# them alone, which means the usual "uaccess" rule never applies; grant access directly.
+# Must sort after 73-seat-late.rules, which would otherwise reset the ACL.
+SUBSYSTEM=="drm", KERNEL=="card[0-9]*", DRIVERS=="appletbdrm", RUN+="/usr/bin/setfacl -m u:@USER@:rw $devnode"
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="Apple Inc. Touch Bar Display Touchpad", RUN+="/usr/bin/setfacl -m u:@USER@:rw $devnode"

@@ -1,0 +1,38 @@
+[package]
+name = "t2-rust-bar"
+version = "0.3.0"
+edition = "2021"
+description = "Rust Bar: a widget Touch Bar for T2 MacBooks running Linux and KDE Plasma"
+license = "MIT"
+repository = "https://github.com/Derrick-Derrickson/t2-rust-bar"
+readme = "README.md"
+keywords = ["touchbar", "t2", "macbook", "kde", "linux"]
+categories = ["hardware-support"]
+default-run = "rust-bar"
+
+[[bin]]
+name = "rust-bar"
+path = "src/main.rs"
+
+[[bin]]
+name = "rust-bar-keyd"
+path = "src/bin/keyd.rs"
+
+[dependencies]
+libc = "0.2"
+tiny-skia = { version = "0.11", default-features = false, features = ["std", "simd"] }
+fontdue = "0.9"
+zbus = "5"
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
